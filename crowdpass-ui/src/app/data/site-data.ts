@@ -39,6 +39,11 @@ export interface EventItem {
    */
   phase: EventPhase;
   /**
+   * Tickets are on sale RIGHT NOW — these events get the showcase treatment
+   * (hero banner / spotlight cards). Events without it are "coming soon".
+   */
+  live?: boolean;
+  /**
    * One show  = a single, general event (the card links straight out).
    * Many shows = the same act touring multiple cities, shown as ONE card
    *              that expands to reveal a separate link per city.

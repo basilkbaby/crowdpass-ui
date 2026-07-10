@@ -73,13 +73,13 @@
   letter-spacing: 0.04em;
   padding: 0.3rem 0.6rem;
   border-radius: 999px;
-  background: #fff; color: #0b0b16;
+  background: #fff; color: #0a0a0b;
 }
 .ev__status[data-status='selling-fast'] { background: var(--amber); }
 .ev__status[data-status='sold-out'] { background: #ef4444; color: #fff; }
 .ev__status[data-status='coming-soon'] { background: rgba(255,255,255,.85); }
 .ev__status[data-status='tour'] { background: var(--grad-brand); color: #fff; }
-.ev__status[data-status='tba'] { background: var(--cyan); color: #0b0b16; }
+.ev__status[data-status='tba'] { background: var(--cyan); color: #0a0a0b; }
 .ev__status[data-status='past'] { background: rgba(15, 15, 25, 0.72); color: #fff; backdrop-filter: blur(6px); }
 
 /* finished events: drain the artwork colour a little */
@@ -105,7 +105,7 @@
 .ev--tour { cursor: pointer; }
 .ev--tour:hover { transform: translateY(-6px); }
 .ev--tour.is-open {
-  border-color: rgba(139, 92, 246, 0.55);
+  border-color: rgba(212, 175, 55, 0.55);
   box-shadow: var(--shadow-glow);
 }
 

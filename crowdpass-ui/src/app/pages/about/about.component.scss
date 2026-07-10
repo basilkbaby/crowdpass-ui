@@ -17,7 +17,7 @@
 .about-hero__actions { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 1.8rem; }
 .about-hero__art svg { width: 100%; height: auto; overflow: visible; }
 .orbit { transform-origin: 160px 160px; animation: spin-slow 36s linear infinite; }
-.blob { transform-origin: 160px 160px; animation: drift 14s ease-in-out infinite; filter: drop-shadow(0 24px 50px rgba(124,58,237,.4)); }
+.blob { transform-origin: 160px 160px; animation: drift 14s ease-in-out infinite; filter: drop-shadow(0 24px 50px rgba(212, 175, 55,.4)); }
 .people { animation: float-y 6s ease-in-out infinite; }
 
 .sec-head { max-width: 620px; margin-bottom: 3rem; }
@@ -31,7 +31,7 @@
   display: inline-flex; align-items: center; justify-content: center;
   width: 50px; height: 50px; border-radius: 13px;
   background: var(--grad-brand); color: #fff; margin-bottom: 1rem;
-  box-shadow: 0 12px 24px -10px rgba(124,58,237,.8);
+  box-shadow: 0 12px 24px -10px rgba(212, 175, 55,.8);
 }
 .value h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
 .value p { color: var(--text-soft); margin: 0; }
@@ -57,7 +57,7 @@
   left: 0; top: 6px;
   width: 14px; height: 14px; border-radius: 50%;
   background: var(--grad-brand);
-  box-shadow: 0 0 0 4px rgba(124,58,237,.18);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55,.18);
 }
 .tl__year {
   display: inline-block;

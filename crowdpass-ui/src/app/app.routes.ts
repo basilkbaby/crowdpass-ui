@@ -4,12 +4,17 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home.component').then((m) => m.HomeComponent),
-    title: 'CrowdPass - Sell Tickets. Fill Rooms. Own the Night.',
+    title: 'CrowdPass - Discover Live Events & Book Tickets',
   },
   {
     path: 'events',
     loadComponent: () => import('./pages/events/events.component').then((m) => m.EventsComponent),
     title: 'Events - CrowdPass',
+  },
+  {
+    path: 'sell',
+    loadComponent: () => import('./pages/sell/sell.component').then((m) => m.SellComponent),
+    title: 'Sell Events - CrowdPass',
   },
   {
     path: 'about',

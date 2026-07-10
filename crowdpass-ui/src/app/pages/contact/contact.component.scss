@@ -17,7 +17,7 @@
   display: inline-flex; align-items: center; justify-content: center;
   width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
   background: var(--grad-brand); color: #fff;
-  box-shadow: 0 10px 22px -10px rgba(124,58,237,.8);
+  box-shadow: 0 10px 22px -10px rgba(212, 175, 55,.8);
 }
 .channel__label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); }
 .channel__value { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--text); transition: color 0.25s; }
@@ -57,7 +57,7 @@ a.channel__value:hover { color: var(--cyan); }
 .field select:focus {
   outline: none;
   border-color: var(--violet-bright);
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
 }
 .field input.err, .field textarea.err { border-color: #ef4444; }
 .field small { color: #f87171; font-size: 0.82rem; }

@@ -3,34 +3,39 @@
    =========================================================================== */
 
 :root {
-  /* Brand */
-  --violet: #7c3aed;
-  --violet-bright: #8b5cf6;
-  --indigo: #4f46e5;
-  --cyan: #22d3ee;
+  /* Brand — deep charcoal + warm coral/peach mesh */
+  --accent: #e8c04a;
+  --peach: #c9a24a;
+  --gold: #e8c04a;      /* legacy alias — components reference this */
+  --gold-deep: #b8860b;
+  --violet: #e8c04a;
+  --violet-bright: #e6c35c;
+  --indigo: #b8860b;
+  --cyan: #c9a24a;
   --pink: #ec4899;
   --amber: #fbbf24;
 
-  /* Surfaces (dark theme) */
-  --bg: #0b0b16;
-  --bg-2: #0f0f1f;
-  --surface: rgba(255, 255, 255, 0.035);
-  --surface-2: rgba(255, 255, 255, 0.06);
+  /* Surfaces (warm charcoal) */
+  --bg: #0a0a0b;
+  --bg-2: #121011;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.07);
   --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-strong: rgba(255, 255, 255, 0.17);
 
-  /* Text */
-  --text: #f4f4fb;
-  --text-soft: #b9bad0;
-  --text-dim: #82839c;
+  /* Text (warm neutrals) */
+  --text: #f6f3f1;
+  --text-soft: #bfb8b4;
+  --text-dim: #8a8380;
 
   /* Effects */
-  --radius: 18px;
-  --radius-sm: 12px;
-  --radius-lg: 28px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
-  --shadow-glow: 0 0 60px -10px rgba(124, 58, 237, 0.55);
-  --grad-brand: linear-gradient(120deg, #8b5cf6 0%, #6366f1 45%, #22d3ee 100%);
+  --shadow-glow: 0 24px 60px -34px rgba(0, 0, 0, 0.85);
+  /* one bold, flat gold — no gradients */
+  --grad-brand: linear-gradient(0deg, #e8c04a, #e8c04a);
   --grad-warm: linear-gradient(120deg, #ec4899 0%, #f97316 100%);
   --maxw: 1180px;
 
@@ -52,6 +57,15 @@ body {
   overflow-x: hidden;
 }
 
+/* subtle film-grain texture for a premium, printed/foil feel */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+
 h1, h2, h3, h4 {
   font-family: 'Space Grotesk', 'Inter', sans-serif;
   line-height: 1.1;
@@ -60,13 +74,16 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
+/* big statements stay on the grotesk — tight and contemporary */
+.h-display, .h-section { letter-spacing: -0.03em; }
+
 p { margin: 0 0 1rem; }
 
 a { color: inherit; text-decoration: none; }
 
 img, svg { display: block; max-width: 100%; }
 
-::selection { background: var(--violet); color: #fff; }
+::selection { background: var(--accent); color: #2a1310; }
 
 /* ---- Layout helpers ---- */
 .container {
@@ -146,19 +163,19 @@ img, svg { display: block; max-width: 100%; }
   gap: 0.6rem;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 600;
-  font-size: 0.98rem;
-  padding: 0.85rem 1.5rem;
-  border-radius: 999px;
+  font-size: 0.92rem;
+  padding: 0.72rem 1.3rem;
+  border-radius: 8px;
   border: 1px solid transparent;
   cursor: pointer;
   position: relative;
-  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  transition: transform 0.3s var(--ease), filter 0.3s var(--ease);
   background: var(--btn-bg);
-  color: #fff;
-  box-shadow: 0 12px 30px -12px rgba(124, 58, 237, 0.8);
+  color: #1a1408;
+  box-shadow: none;
 }
-.btn:hover { transform: translateY(-3px); box-shadow: 0 22px 45px -14px rgba(124, 58, 237, 0.95); }
-.btn:active { transform: translateY(-1px); }
+.btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.btn:active { transform: translateY(0); }
 .btn svg { transition: transform 0.35s var(--ease); }
 .btn:hover svg { transform: translateX(4px); }
 
@@ -200,8 +217,8 @@ img, svg { display: block; max-width: 100%; }
 .glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.5;
+  filter: blur(120px);
+  opacity: 0.14;
   pointer-events: none;
   z-index: 0;
 }
