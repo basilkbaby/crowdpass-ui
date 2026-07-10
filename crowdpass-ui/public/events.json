@@ -1,12 +1,12 @@
 [
   {
     "id": "mg-sreekumar",
-    "title": "MG Sreekumar — Live Kondattam UK Tour 2026",
+    "title": "MG Sreekumar - Live Kondattam UK Tour 2026",
     "category": "Music Concert",
     "seating": false,
     "accent": "linear-gradient(135deg, #f59e0b, #ef4444)",
     "image": "https://eventmanagementimages.blob.core.windows.net/event-images/mgsreekumarall.jpeg",
-    "description": "One of the most celebrated voices in Malayalam cinema, M.G. Sreekumar brings his iconic playback hits to the UK — an evening of nostalgia, devotion and pure melody spanning five decades of musical brilliance.",
+    "description": "One of the most celebrated voices in Malayalam cinema, M.G. Sreekumar brings his iconic playback hits to the UK - an evening of nostalgia, devotion and pure melody spanning five decades of musical brilliance.",
     "phase": "upcoming",
     "live": true,
     "shows": [
@@ -25,7 +25,7 @@
     "seating": false,
     "accent": "linear-gradient(135deg, #f97316, #ec4899)",
     "image": "https://eventmanagementimages.blob.core.windows.net/crowdpass/events/nadirshah-dileep-blackpool.PNG",
-    "description": "Malayalam superstar Dileep live on stage in the UK — a full evening of comedy, music and entertainment.",
+    "description": "Malayalam superstar Dileep live on stage in the UK - a full evening of comedy, music and entertainment.",
     "phase": "upcoming",
     "live": true,
     "shows": [
@@ -35,12 +35,12 @@
   },
   {
     "id": "mentalist-aathi",
-    "title": "Mentalist Aathi — Aathi's Insomnia UK & Ireland Tour 2026",
+    "title": "Mentalist Aathi - Aathi's Insomnia UK & Ireland Tour 2026",
     "category": "Mentalism Show",
     "seating": false,
     "accent": "linear-gradient(135deg, #7c3aed, #4f46e5)",
     "image": "https://eventmanagementimages.blob.core.windows.net/v4-entertainment/mentalist-aathi.jpeg",
-    "description": "Mentalist Aathi brings his mind-bending live show to the UK & Ireland this December — an unforgettable evening of mentalism, illusion and psychological wonder.",
+    "description": "Mentalist Aathi brings his mind-bending live show to the UK & Ireland this December - an unforgettable evening of mentalism, illusion and psychological wonder.",
     "phase": "upcoming",
     "live": true,
     "shows": [
@@ -57,7 +57,7 @@
   },
   {
     "id": "vidhu-prathap",
-    "title": "Vidhu Prathap — Soulful Melodies UK Tour 2027",
+    "title": "Vidhu Prathap - Soulful Melodies UK Tour 2027",
     "category": "Music Concert",
     "seating": false,
     "accent": "linear-gradient(135deg, #0ea5e9, #6366f1)",
@@ -73,7 +73,7 @@
   },
   {
     "id": "sithara-malabaricus-2026",
-    "title": "Sithara's Project Malabaricus — UK Tour 2026",
+    "title": "Sithara's Project Malabaricus - UK Tour 2026",
     "category": "Music Concert",
     "seating": false,
     "accent": "linear-gradient(135deg, #475569, #94a3b8)",
@@ -91,7 +91,7 @@
   },
   {
     "id": "agam-2025",
-    "title": "AGAM — UK Tour November 2025",
+    "title": "AGAM - UK Tour November 2025",
     "category": "Music Concert",
     "seating": false,
     "accent": "linear-gradient(135deg, #7f1d1d, #b91c1c)",
@@ -109,7 +109,7 @@
   },
   {
     "id": "vidhu-prathap-jyotsna-2025",
-    "title": "Vidhu Prathap ft. Jyotsna — UK Tour 2025",
+    "title": "Vidhu Prathap ft. Jyotsna - UK Tour 2025",
     "category": "Music Concert",
     "seating": false,
     "accent": "linear-gradient(135deg, #334155, #64748b)",

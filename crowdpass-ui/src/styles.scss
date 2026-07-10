@@ -3,10 +3,10 @@
    =========================================================================== */
 
 :root {
-  /* Brand — deep charcoal + warm coral/peach mesh */
+  /* Brand - deep charcoal + warm coral/peach mesh */
   --accent: #e8c04a;
   --peach: #c9a24a;
-  --gold: #e8c04a;      /* legacy alias — components reference this */
+  --gold: #e8c04a;      /* legacy alias - components reference this */
   --gold-deep: #b8860b;
   --violet: #e8c04a;
   --violet-bright: #e6c35c;
@@ -34,7 +34,7 @@
   --radius-lg: 16px;
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
   --shadow-glow: 0 24px 60px -34px rgba(0, 0, 0, 0.85);
-  /* one bold, flat gold — no gradients */
+  /* one bold, flat gold - no gradients */
   --grad-brand: linear-gradient(0deg, #e8c04a, #e8c04a);
   --grad-warm: linear-gradient(120deg, #ec4899 0%, #f97316 100%);
   --maxw: 1180px;
@@ -74,7 +74,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-/* big statements stay on the grotesk — tight and contemporary */
+/* big statements stay on the grotesk - tight and contemporary */
 .h-display, .h-section { letter-spacing: -0.03em; }
 
 p { margin: 0 0 1rem; }

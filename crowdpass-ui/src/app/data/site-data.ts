@@ -1,7 +1,7 @@
 /* ===========================================================================
    Content models + static marketing copy for the CrowdPass site.
    Event data itself lives in /public/events.json and is loaded at runtime
-   by EventsService — edit the JSON to add/change events (no rebuild needed).
+   by EventsService - edit the JSON to add/change events (no rebuild needed).
    =========================================================================== */
 
 export type EventStatus = 'on-sale' | 'selling-fast' | 'sold-out' | 'coming-soon';
@@ -39,7 +39,7 @@ export interface EventItem {
    */
   phase: EventPhase;
   /**
-   * Tickets are on sale RIGHT NOW — these events get the showcase treatment
+   * Tickets are on sale RIGHT NOW - these events get the showcase treatment
    * (hero banner / spotlight cards). Events without it are "coming soon".
    */
   live?: boolean;

@@ -26,7 +26,7 @@ export class EventsGridComponent {
   }
   private _events = signal<EventItem[]>([]);
 
-  /** Columns currently shown — kept in sync with the CSS breakpoints. */
+  /** Columns currently shown - kept in sync with the CSS breakpoints. */
   cols = signal(3);
   expandedId = signal<string | null>(null);
 

@@ -48,13 +48,13 @@ export class EventsComponent {
   emptyMessage = computed(() => {
     switch (this.view()) {
       case 'tba':
-        return 'No events awaiting dates right now — check back soon.';
+        return 'No events awaiting dates right now - check back soon.';
       case 'past':
         return 'No past events to show yet.';
       case 'upcoming':
-        return 'No upcoming events in this category — check back soon.';
+        return 'No upcoming events in this category - check back soon.';
       default:
-        return 'No events to show right now — check back soon.';
+        return 'No events to show right now - check back soon.';
     }
   });
 

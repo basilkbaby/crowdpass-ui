@@ -19,18 +19,18 @@ import { EventItem } from '../../data/site-data';
 export class HomeComponent {
   private eventsService = inject(EventsService);
 
-  /** Tickets on sale right now — the showcase events, in data order. */
+  /** Tickets on sale right now - the showcase events, in data order. */
   private onSale = computed(() =>
     this.eventsService.events().filter((e) => e.live && e.phase !== 'past')
   );
 
-  /** The cinematic banner — the first on-sale event (if any). */
+  /** The cinematic banner - the first on-sale event (if any). */
   featured = computed<EventItem | null>(() => this.onSale()[0] ?? null);
 
   /** The other on-sale events, shown as large spotlight cards. */
   spotlight = computed(() => this.onSale().slice(1));
 
-  /** Announced but not yet on sale — the "coming soon" list. */
+  /** Announced but not yet on sale - the "coming soon" list. */
   comingSoon = computed(() =>
     this.eventsService.events().filter((e) => !e.live && e.phase !== 'past')
   );

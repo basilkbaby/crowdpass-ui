@@ -4,12 +4,12 @@ import { RevealDirective } from '../../shared/reveal.directive';
 import { IconComponent } from '../../shared/icon.component';
 
 /**
- * Free email delivery via Web3Forms (https://web3forms.com) — no backend required.
+ * Free email delivery via Web3Forms (https://web3forms.com) - no backend required.
  *
  * SETUP (one step):
  *   1. Go to https://web3forms.com, enter the inbox you want enquiries sent to
  *      (e.g. info@crowdpass.co.uk) and you'll be emailed a free Access Key.
- *   2. Paste that key below. That's it — submissions land in your inbox.
+ *   2. Paste that key below. That's it - submissions land in your inbox.
  *
  * The form keeps working with no signup limits on the free plan.
  */
@@ -63,11 +63,11 @@ export class ContactComponent {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: `New CrowdPass enquiry — ${this.model.interest}`,
+          subject: `New CrowdPass enquiry - ${this.model.interest}`,
           from_name: 'CrowdPass website',
           name: this.model.name,
           email: this.model.email,
-          organisation: this.model.organisation || '—',
+          organisation: this.model.organisation || '-',
           interest: this.model.interest,
           message: this.model.message,
         }),

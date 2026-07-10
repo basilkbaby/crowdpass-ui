@@ -5,7 +5,7 @@ import { IconComponent } from '../../shared/icon.component';
 import { FEATURES, TIERS } from '../../data/site-data';
 
 /**
- * Organiser-facing landing page — the "Sell Events" pitch for the CrowdPass
+ * Organiser-facing landing page - the "Sell Events" pitch for the CrowdPass
  * ticketing platform. This is the product marketing that used to live on the
  * home page, now that the home page leads with events instead.
  */
