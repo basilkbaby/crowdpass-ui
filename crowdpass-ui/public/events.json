@@ -88,42 +88,5 @@
       { "city": "Southampton", "venue": "", "date": "Feb – Mar 2026", "status": "sold-out" },
       { "city": "Cardiff", "venue": "", "date": "Feb – Mar 2026", "status": "sold-out" }
     ]
-  },
-  {
-    "id": "agam-2025",
-    "title": "AGAM - UK Tour November 2025",
-    "category": "Music Concert",
-    "seating": false,
-    "accent": "linear-gradient(135deg, #7f1d1d, #b91c1c)",
-    "image": "https://img1.wsimg.com/isteam/ip/f732a94f-7c29-4ffb-be70-523cb8b86b1c/all%20red.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:984,h:1230",
-    "description": "Carnatic progressive rock band AGAM toured the UK in November 2025.",
-    "phase": "past",
-    "shows": [
-      { "city": "London", "venue": "", "date": "November 2025", "status": "sold-out" },
-      { "city": "Cardiff", "venue": "", "date": "November 2025", "status": "sold-out" },
-      { "city": "Cambridge", "venue": "", "date": "November 2025", "status": "sold-out" },
-      { "city": "Manchester", "venue": "", "date": "November 2025", "status": "sold-out" },
-      { "city": "Southampton", "venue": "", "date": "November 2025", "status": "sold-out" },
-      { "city": "Leicester", "venue": "", "date": "November 2025", "status": "sold-out" }
-    ]
-  },
-  {
-    "id": "vidhu-prathap-jyotsna-2025",
-    "title": "Vidhu Prathap ft. Jyotsna - UK Tour 2025",
-    "category": "Music Concert",
-    "seating": false,
-    "accent": "linear-gradient(135deg, #334155, #64748b)",
-    "image": "https://img1.wsimg.com/isteam/ip/f732a94f-7c29-4ffb-be70-523cb8b86b1c/dddd.jpg/:/rs=w:984,h:1237",
-    "description": "Vidhu Prathap featuring Jyotsna toured the UK in February 2025.",
-    "phase": "past",
-    "shows": [
-      { "city": "Belfast", "venue": "", "date": "February 2025", "status": "sold-out" },
-      { "city": "London", "venue": "", "date": "February 2025", "status": "sold-out" },
-      { "city": "Manchester", "venue": "", "date": "February 2025", "status": "sold-out" },
-      { "city": "Southampton", "venue": "", "date": "February 2025", "status": "sold-out" },
-      { "city": "Leicester", "venue": "", "date": "February 2025", "status": "sold-out" },
-      { "city": "Stoke on Trent", "venue": "", "date": "February 2025", "status": "sold-out" },
-      { "city": "Cardiff", "venue": "", "date": "February 2025", "status": "sold-out" }
-    ]
   }
 ]
