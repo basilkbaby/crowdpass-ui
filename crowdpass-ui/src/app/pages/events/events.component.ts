@@ -1,73 +1,97 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { RevealDirective } from '../../shared/reveal.directive';
-import { EventsGridComponent } from '../../shared/events-grid.component';
 import { IconComponent } from '../../shared/icon.component';
-import { EventPhase } from '../../data/site-data';
+import { EventListingComponent } from '../../shared/event-listing.component';
+import { EventItem, eventCities } from '../../data/site-data';
 import { EventsService } from '../../data/events.service';
 
-type View = 'all' | EventPhase;
+type View = 'all' | 'onsale' | 'soon' | 'past';
 
+/** Which tab an event belongs to. */
+function viewOf(e: EventItem): 'onsale' | 'soon' | 'past' {
+  if (e.phase === 'past') return 'past';
+  return e.live ? 'onsale' : 'soon';
+}
+
+/** "What's on" - every event with its dates; filter by status, city or text. */
 @Component({
   selector: 'app-events',
   standalone: true,
-  imports: [RouterLink, RevealDirective, EventsGridComponent, IconComponent],
+  imports: [RouterLink, RevealDirective, IconComponent, EventListingComponent],
   templateUrl: './events.component.html',
   styleUrl: './events.component.scss',
 })
 export class EventsComponent {
   private all = inject(EventsService).events;
+  private router = inject(Router);
+  private params = toSignal(inject(ActivatedRoute).queryParamMap);
 
-  view = signal<View>('all');
-  filter = signal<string>('All');
+  query = signal('');
+
+  view = computed<View>(() => {
+    const v = this.params()?.get('view');
+    return v === 'onsale' || v === 'soon' || v === 'past' ? v : 'all';
+  });
+  city = computed(() => this.params()?.get('city') ?? '');
 
   tabs: { id: View; label: string }[] = [
-    { id: 'all', label: 'All events' },
-    { id: 'upcoming', label: 'Upcoming' },
-    { id: 'tba', label: 'Dates TBC' },
+    { id: 'all', label: 'All' },
+    { id: 'onsale', label: 'On sale' },
+    { id: 'soon', label: 'Coming soon' },
     { id: 'past', label: 'Past events' },
   ];
 
-  /** Events in the currently-selected view (before the category filter). */
-  private inView = computed(() => {
-    const v = this.view();
-    return v === 'all' ? this.all() : this.all().filter((e) => e.phase === v);
+  /** Cities with something not yet finished. */
+  cities = computed(() => {
+    const set = new Set<string>();
+    this.all()
+      .filter((e) => e.phase !== 'past')
+      .forEach((e) => eventCities(e, true).forEach((c) => set.add(c)));
+    return [...set].sort();
   });
 
-  /** Category chips reflect only the categories available in the active view. */
-  categories = computed(() => [
-    'All',
-    ...Array.from(new Set(this.inView().map((e) => e.category))),
-  ]);
-
-  visible = computed(() => {
-    const cat = this.filter();
-    return cat === 'All' ? this.inView() : this.inView().filter((e) => e.category === cat);
-  });
-
-  emptyMessage = computed(() => {
-    switch (this.view()) {
-      case 'tba':
-        return 'No events awaiting dates right now - check back soon.';
-      case 'past':
-        return 'No past events to show yet.';
-      case 'upcoming':
-        return 'No upcoming events in this category - check back soon.';
-      default:
-        return 'No events to show right now - check back soon.';
+  private matches(e: EventItem, view: View, city: string, q: string): boolean {
+    if (view !== 'all' && viewOf(e) !== view) return false;
+    if (city && !eventCities(e, true).includes(city)) return false;
+    if (q) {
+      const hay = [e.title, e.category, e.description, ...e.shows.flatMap((s) => [s.city, s.venue])]
+        .join(' ')
+        .toLowerCase();
+      if (!hay.includes(q)) return false;
     }
+    return true;
+  }
+
+  /** Visible events: live/upcoming first, then TBA, then past. */
+  visible = computed(() => {
+    const order = { onsale: 0, soon: 1, past: 2 } as const;
+    const q = this.query().trim().toLowerCase();
+    // stable sort keeps the service's date order within each group
+    return this.all()
+      .filter((e) => this.matches(e, this.view(), this.city(), q))
+      .sort((a, b) => order[viewOf(a)] - order[viewOf(b)]);
   });
 
   countFor(view: View): number {
-    return view === 'all' ? this.all().length : this.all().filter((e) => e.phase === view).length;
+    return this.all().filter((e) => this.matches(e, view, this.city(), '')).length;
   }
 
   setView(view: View) {
-    this.view.set(view);
-    this.filter.set('All'); // reset category so it always matches the new view
+    this.navigate({ view: view === 'all' ? null : view });
   }
 
-  setFilter(category: string) {
-    this.filter.set(category);
+  setCity(city: string) {
+    this.navigate({ city: city || null });
+  }
+
+  clear() {
+    this.query.set('');
+    this.navigate({ view: null, city: null });
+  }
+
+  private navigate(queryParams: Record<string, string | null>) {
+    this.router.navigate([], { queryParams, queryParamsHandling: 'merge', replaceUrl: true });
   }
 }

@@ -1,21 +1,99 @@
 [
   {
+    "id": "doctors-in-vogue-2026",
+    "title": "Doctors in Vogue 2026 · Miss & Mrs Asia Global UK · Little Miss & Master Universe 2026",
+    "category": "Fashion & Gala",
+    "seating": true,
+    "accent": "linear-gradient(135deg, #2a1b3d, #6e3fb5)",
+    "image": "https://eventmanagementimages.blob.core.windows.net/images/events/a9c17a00-0000-4000-9000-000000000021/thumbnails/503487311eb94129a40239415b9f64cd.jpeg",
+    "description": "Three celebrations, one unforgettable evening - fashion shows, pageants, awards, live entertainment and a grand gala dinner, honouring healthcare professionals at a spectacular night in Preston.",
+    "presenter": "Manickath Fashion Events",
+    "priceFrom": "£75",
+    "spotlight": false,
+    "phase": "upcoming",
+    "live": true,
+    "shows": [
+      { "city": "Preston", "venue": "Park Hall Resort & Spa", "date": "Sun 29 Nov 2026", "time": "Gates 2:30 PM · Show 3:00 PM", "url": "https://manickath.crowdpass.co.uk/events/a9c17a00-0000-4000-9000-000000000021", "status": "on-sale" }
+    ]
+  },
+  {
+    "id": "mentalist-aathi",
+    "title": "Mentalist Aathi - Aathi's Insomnia UK & Ireland Tour 2026",
+    "category": "Mentalism Show",
+    "seating": false,
+    "accent": "linear-gradient(135deg, #0a0014, #2a0a40)",
+    "image": "https://eventmanagementimages.blob.core.windows.net/v4-entertainment/mentalist-aathi/Insom_V4_Post3_UK_TOUR.png",
+    "description": "Mentalist Aathi brings his mind-bending live show to the UK & Ireland this December. An unforgettable evening of mentalism, illusion and psychological wonder that will leave you questioning everything you thought you knew.",
+    "presenter": "V4 Entertainments",
+    "phase": "upcoming",
+    "live": true,
+    "shows": [
+      { "city": "London", "venue": "The Royal Regency", "date": "Fri 4 Dec 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "url": "https://booking.v4entertainments.co.uk/events/8cc14d57-a02d-4701-9685-46d21d5869d9", "status": "on-sale" },
+      { "city": "Harrow", "venue": "Hatch End School Theatre", "date": "Sat 5 Dec 2026", "time": "Gates 4:00 PM · Show 5:00 PM", "url": "https://booking.v4entertainments.co.uk/events/001709a3-076d-4bf4-b684-481ee8da2420", "status": "on-sale" },
+      { "city": "Cardiff", "venue": "Memo Arts Centre", "date": "Sun 6 Dec 2026", "time": "Gates 4:30 PM · Show 5:30 PM", "url": "https://booking.v4entertainments.co.uk/events/f3eb5817-fd2b-4d9d-978f-f2da7392c98f", "status": "on-sale" },
+      { "city": "Birmingham", "venue": "NCC (Imperial Suite)", "date": "Fri 11 Dec 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "url": "https://booking.v4entertainments.co.uk/events/b0c1cbd7-7f76-464b-b78a-39541d8bd80a", "status": "on-sale" },
+      { "city": "Manchester", "venue": "Forum Centre", "date": "Sat 12 Dec 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "url": "https://booking.v4entertainments.co.uk/events/7e165aac-7983-4265-aac4-8314fbfddb55", "status": "on-sale" },
+      { "city": "Edinburgh", "venue": "EICC Edinburgh (The Pentland Suite)", "date": "Sun 13 Dec 2026", "time": "Gates 4:30 PM · Show 5:30 PM", "url": "https://booking.v4entertainments.co.uk/events/5d933540-4714-4684-b0e2-0acf1720ae71", "status": "on-sale" },
+      { "city": "Letterkenny", "venue": "Aura Leisure Centre, Ireland", "date": "Fri 18 Dec 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "url": "https://a4entertainment.ie/event-booking/events/mentalist-aathis-insomnia/", "status": "on-sale" },
+      { "city": "Kilkenny", "venue": "The Hub, Ireland", "date": "Sat 19 Dec 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "url": "https://nexaevents.ie/newsite/index.html", "status": "on-sale" },
+      { "city": "Belfast", "venue": "Europa Hotel", "date": "Sun 20 Dec 2026", "time": "Gates 4:30 PM · Show 5:30 PM", "url": "https://www.tickettailor.com/events/jaksquareeventsllp/2348479", "status": "on-sale" }
+    ]
+  },
+  {
+    "id": "anarkali-marikar-remix-2027",
+    "title": "Anarkali Marikar Remix Show 2027",
+    "category": "Live Entertainment",
+    "seating": false,
+    "accent": "linear-gradient(135deg, #140b1f, #e9499a)",
+    "image": "https://eventmanagementimages.blob.core.windows.net/images/events/1c1ec700-0000-4000-9000-000000000001/thumbnails/67636cb692d04ccfaae678899273c6d3.png",
+    "description": "One stage. One unforgettable night. An electrifying live entertainment experience with Anarkali Marikar - an evening of music, entertainment and memories.",
+    "presenter": "Little Crew & Co",
+    "priceFrom": "£12",
+    "phase": "upcoming",
+    "live": true,
+    "shows": [
+      { "city": "Maidstone", "venue": "Maidstone Leisure Centre", "date": "Sun 3 Jan 2027", "time": "Gates 4:00 PM · Show 5:00 PM", "url": "https://littlecrew.crowdpass.co.uk/events/1c1ec700-0000-4000-9000-000000000001", "status": "on-sale" }
+    ]
+  },
+  {
+    "id": "vidhu-prathap-2027",
+    "title": "Vidhu Prathap - Soulful Melodies UK Tour 2027",
+    "category": "Music Concert",
+    "seating": false,
+    "accent": "linear-gradient(135deg, #00101a, #00264a)",
+    "image": "https://eventmanagementimages.blob.core.windows.net/v4-entertainment/vidhu-prathap/VPUK.jpg.jpeg",
+    "description": "Award-winning Malayalam playback singer Vidhu Prathap brings his chart-topping film songs and soulful compositions to the UK stage. An intimate and powerful live experience not to be missed.",
+    "presenter": "V4 Entertainments",
+    "phase": "upcoming",
+    "shows": [
+      { "city": "Leicester", "venue": "Maher Centre", "date": "Fri 12 Feb 2027", "status": "coming-soon" },
+      { "city": "Bournemouth", "venue": "Life Centre", "date": "Sat 13 Feb 2027", "status": "coming-soon" },
+      { "city": "TBC", "venue": "Venue to be announced", "date": "Sun 14 Feb 2027", "status": "coming-soon" },
+      { "city": "London", "venue": "Alban Arena, St Albans", "date": "Fri 19 Feb 2027", "status": "coming-soon" },
+      { "city": "Maidstone", "venue": "Maidstone Leisure Centre", "date": "Sat 20 Feb 2027", "status": "coming-soon" },
+      { "city": "Cardiff", "venue": "Memo Arts Centre", "date": "Sun 21 Feb 2027", "status": "coming-soon" },
+      { "city": "Leeds", "venue": "North Church Arena", "date": "Fri 26 Feb 2027", "status": "coming-soon" },
+      { "city": "Manchester", "venue": "Edge Arena, Wigan", "date": "Sat 27 Feb 2027", "status": "coming-soon" },
+      { "city": "Stoke-on-Trent", "venue": "Kings Hall", "date": "Sun 28 Feb 2027", "status": "coming-soon" }
+    ]
+  },
+  {
     "id": "mg-sreekumar",
     "title": "MG Sreekumar - Live Kondattam UK Tour 2026",
     "category": "Music Concert",
     "seating": false,
     "accent": "linear-gradient(135deg, #f59e0b, #ef4444)",
     "image": "https://eventmanagementimages.blob.core.windows.net/event-images/mgsreekumarallv1.jpeg",
-    "description": "One of the most celebrated voices in Malayalam cinema, M.G. Sreekumar brings his iconic playback hits to the UK - an evening of nostalgia, devotion and pure melody spanning five decades of musical brilliance.",
+    "description": "One of the most celebrated voices in Malayalam cinema, M.G. Sreekumar brought his iconic playback hits to the UK - an evening of nostalgia, devotion and pure melody.",
+    "presenter": "V4 Entertainments",
     "phase": "upcoming",
-    "live": true,
     "shows": [
-      { "city": "Leicester", "venue": "Maher Centre", "date": "Fri 30 Oct 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "url": "https://booking.v4entertainments.co.uk/events/bd8ab0ab-ebb5-44d8-9ecb-88671b1e834a", "status": "on-sale" },
-      { "city": "Manchester", "venue": "Forum Centre", "date": "Sat 31 Oct 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "url": "https://booking.v4entertainments.co.uk/events/c5e96655-2b29-42f3-b0c4-e8a6c7f4f642", "status": "on-sale" },
-      { "city": "Cardiff", "venue": "Memo Arts Centre", "date": "Sun 1 Nov 2026", "time": "Gates 4:30 PM · Show 5:30 PM", "url": "https://booking.v4entertainments.co.uk/events/6fca76ca-58ce-4b8b-9b36-61507aaa1aef", "status": "on-sale" },
-      { "city": "London", "venue": "The Royal Regency", "date": "Fri 6 Nov 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "url": "https://booking.v4entertainments.co.uk/events/2413facb-f355-4e82-b6b9-3c2f784a4681", "status": "on-sale" },
-      { "city": "Bournemouth", "venue": "Life Centre", "date": "Sat 7 Nov 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "url": "https://booking.v4entertainments.co.uk/events/eed8e7b2-c1ba-49b6-9634-e13d4a073770", "status": "on-sale" },
-      { "city": "Worthing", "venue": "Assembly Hall", "date": "Sun 8 Nov 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "status": "coming-soon" }
+      { "city": "Leicester", "venue": "Maher Centre", "date": "Fri 30 Oct 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "status": "on-sale" },
+      { "city": "Manchester", "venue": "Forum Centre", "date": "Sat 31 Oct 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "status": "on-sale" },
+      { "city": "Cardiff", "venue": "Memo Arts Centre", "date": "Sun 1 Nov 2026", "time": "Gates 4:30 PM · Show 5:30 PM", "status": "on-sale" },
+      { "city": "London", "venue": "The Royal Regency", "date": "Fri 6 Nov 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "status": "on-sale" },
+      { "city": "Bournemouth", "venue": "Life Centre", "date": "Sat 7 Nov 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "status": "on-sale" },
+      { "city": "Worthing", "venue": "Assembly Hall", "date": "Sun 8 Nov 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "status": "on-sale" }
     ]
   },
   {
@@ -27,48 +105,9 @@
     "image": "https://eventmanagementimages.blob.core.windows.net/crowdpass/events/nadirshah-dileep-blackpool.PNG",
     "description": "Malayalam superstar Dileep live on stage in the UK - a full evening of comedy, music and entertainment.",
     "phase": "upcoming",
-    "live": true,
     "shows": [
-      { "city": "Blackpool", "venue": "Winter Gardens Blackpool", "date": "Sat 22 Aug 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "url": "https://manchestergems.crowdpass.co.uk/", "status": "on-sale" },
-      { "city": "Maidstone", "venue": "Maidstone Leisure Centre", "date": "Fri 4 Sep 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "url": "https://vanchi.crowdpass.co.uk/", "status": "on-sale" }
-    ]
-  },
-  {
-    "id": "mentalist-aathi",
-    "title": "Mentalist Aathi - Aathi's Insomnia UK & Ireland Tour 2026",
-    "category": "Mentalism Show",
-    "seating": false,
-    "accent": "linear-gradient(135deg, #7c3aed, #4f46e5)",
-    "image": "https://eventmanagementimages.blob.core.windows.net/v4-entertainment/mentalist-aathi.jpeg",
-    "description": "Mentalist Aathi brings his mind-bending live show to the UK & Ireland this December - an unforgettable evening of mentalism, illusion and psychological wonder.",
-    "phase": "upcoming",
-    "live": true,
-    "shows": [
-      { "city": "London", "venue": "The Royal Regency", "date": "Fri 4 Dec 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "url": "https://booking.v4entertainments.co.uk/events/8cc14d57-a02d-4701-9685-46d21d5869d9", "status": "on-sale" },
-      { "city": "TBC", "venue": "Venue to be announced", "date": "Sat 5 Dec 2026", "status": "coming-soon" },
-      { "city": "Cardiff", "venue": "Memo Arts Centre", "date": "Sun 6 Dec 2026", "time": "Gates 4:30 PM · Show 5:30 PM", "url": "https://booking.v4entertainments.co.uk/events/f3eb5817-fd2b-4d9d-978f-f2da7392c98f", "status": "on-sale" },
-      { "city": "Birmingham", "venue": "NCC (Imperial Suite)", "date": "Fri 11 Dec 2026", "time": "Gates 6:00 PM · Show 7:00 PM", "url": "https://booking.v4entertainments.co.uk/events/b0c1cbd7-7f76-464b-b78a-39541d8bd80a", "status": "on-sale" },
-      { "city": "Manchester", "venue": "Forum Centre", "date": "Sat 12 Dec 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "url": "https://booking.v4entertainments.co.uk/events/7e165aac-7983-4265-aac4-8314fbfddb55", "status": "on-sale" },
-      { "city": "Edinburgh", "venue": "EICC Edinburgh (The Pentland Suite)", "date": "Sun 13 Dec 2026", "time": "Gates 4:30 PM · Show 5:30 PM", "url": "https://booking.v4entertainments.co.uk/events/5d933540-4714-4684-b0e2-0acf1720ae71", "status": "on-sale" },
-      { "city": "Dublin", "venue": "Venue to be announced", "date": "Fri 18 Dec 2026", "status": "coming-soon" },
-      { "city": "Belfast", "venue": "Venue to be announced", "date": "Sat 19 Dec 2026", "status": "coming-soon" },
-      { "city": "TBC", "venue": "Venue to be announced", "date": "Sun 20 Dec 2026", "status": "coming-soon" }
-    ]
-  },
-  {
-    "id": "vidhu-prathap",
-    "title": "Vidhu Prathap - Soulful Melodies UK Tour 2027",
-    "category": "Music Concert",
-    "seating": false,
-    "accent": "linear-gradient(135deg, #0ea5e9, #6366f1)",
-    "image": "https://img1.wsimg.com/isteam/ip/f732a94f-7c29-4ffb-be70-523cb8b86b1c/Vidhu%20Prathap%20UK%20TOUR%202.jpg/:/cr=t:0.03%25,l:0%25,w:100%25,h:99.95%25/rs=w:600,h:800,cg:true",
-    "description": "Award-winning Malayalam playback singer Vidhu Prathap brings his chart-topping film songs and soulful compositions to the UK stage. Dates to be announced.",
-    "phase": "tba",
-    "shows": [
-      { "city": "London", "venue": "Venue to be announced", "date": "Date to be announced", "status": "coming-soon" },
-      { "city": "Manchester", "venue": "Venue to be announced", "date": "Date to be announced", "status": "coming-soon" },
-      { "city": "Leicester", "venue": "Venue to be announced", "date": "Date to be announced", "status": "coming-soon" },
-      { "city": "Cardiff", "venue": "Venue to be announced", "date": "Date to be announced", "status": "coming-soon" }
+      { "city": "Blackpool", "venue": "Winter Gardens Blackpool", "date": "Sat 22 Aug 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "status": "on-sale" },
+      { "city": "Maidstone", "venue": "Maidstone Leisure Centre", "date": "Fri 4 Sep 2026", "time": "Gates 5:00 PM · Show 6:00 PM", "status": "on-sale" }
     ]
   },
   {
@@ -76,17 +115,57 @@
     "title": "Sithara's Project Malabaricus - UK Tour 2026",
     "category": "Music Concert",
     "seating": false,
-    "accent": "linear-gradient(135deg, #475569, #94a3b8)",
+    "accent": "linear-gradient(135deg, #7a1f5c, #e0306f)",
     "image": "https://img1.wsimg.com/isteam/ip/f732a94f-7c29-4ffb-be70-523cb8b86b1c/rs%3Dw_1280%2Ch_1816.webp/:/rs=w:1160,h:1646",
-    "description": "Sithara's Project Malabaricus toured the UK in spring 2026.",
+    "description": "Sithara Krishnakumar and Project Malabaricus with Aravind Dileep Nair and Mahesh Kunjumon toured six UK cities.",
+    "presenter": "V4 Entertainments",
     "phase": "past",
     "shows": [
-      { "city": "Wigan", "venue": "", "date": "Feb – Mar 2026", "status": "sold-out" },
-      { "city": "Leicester", "venue": "", "date": "Feb – Mar 2026", "status": "sold-out" },
-      { "city": "Cambridge", "venue": "", "date": "Feb – Mar 2026", "status": "sold-out" },
-      { "city": "London", "venue": "", "date": "Feb – Mar 2026", "status": "sold-out" },
-      { "city": "Southampton", "venue": "", "date": "Feb – Mar 2026", "status": "sold-out" },
-      { "city": "Cardiff", "venue": "", "date": "Feb – Mar 2026", "status": "sold-out" }
+      { "city": "Wigan", "venue": "The Edge Arena", "date": "Fri 20 Feb 2026", "status": "sold-out" },
+      { "city": "Leicester", "venue": "Maher Centre", "date": "Sat 21 Feb 2026", "status": "sold-out" },
+      { "city": "Cambridge", "venue": "Junction 1", "date": "Sun 22 Feb 2026", "status": "sold-out" },
+      { "city": "London", "venue": "The Royal Regency", "date": "Fri 27 Feb 2026", "status": "sold-out" },
+      { "city": "Southampton", "venue": "O2 Guildhall", "date": "Sat 28 Feb 2026", "status": "sold-out" },
+      { "city": "Cardiff", "venue": "Memo Arts Centre", "date": "Sun 1 Mar 2026", "status": "sold-out" }
+    ]
+  },
+  {
+    "id": "agam-2025",
+    "title": "AGAM - UK Tour November 2025",
+    "category": "Music Concert",
+    "seating": false,
+    "accent": "linear-gradient(135deg, #7f1d1d, #dc2626)",
+    "image": "https://img1.wsimg.com/isteam/ip/f732a94f-7c29-4ffb-be70-523cb8b86b1c/all%20red.png/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:984,h:1230",
+    "description": "AGAM toured six UK cities in November 2025.",
+    "presenter": "V4 Entertainments",
+    "phase": "past",
+    "shows": [
+      { "city": "London", "venue": "", "date": "Nov 2025", "status": "sold-out" },
+      { "city": "Cardiff", "venue": "", "date": "Nov 2025", "status": "sold-out" },
+      { "city": "Cambridge", "venue": "", "date": "Nov 2025", "status": "sold-out" },
+      { "city": "Manchester", "venue": "", "date": "Nov 2025", "status": "sold-out" },
+      { "city": "Southampton", "venue": "", "date": "Nov 2025", "status": "sold-out" },
+      { "city": "Leicester", "venue": "", "date": "Nov 2025", "status": "sold-out" }
+    ]
+  },
+  {
+    "id": "vidhu-jyotsna-2025",
+    "title": "Vidhu Prathap ft. Jyotsna - UK Tour 2025",
+    "category": "Music Concert",
+    "seating": false,
+    "accent": "linear-gradient(135deg, #0c4a6e, #0ea5e9)",
+    "image": "https://img1.wsimg.com/isteam/ip/f732a94f-7c29-4ffb-be70-523cb8b86b1c/dddd.jpg/:/rs=w:984,h:1237",
+    "description": "Vidhu Prathap and Jyotsna toured seven UK cities in February 2025.",
+    "presenter": "V4 Entertainments",
+    "phase": "past",
+    "shows": [
+      { "city": "Belfast", "venue": "", "date": "Feb 2025", "status": "sold-out" },
+      { "city": "London", "venue": "", "date": "Feb 2025", "status": "sold-out" },
+      { "city": "Manchester", "venue": "", "date": "Feb 2025", "status": "sold-out" },
+      { "city": "Southampton", "venue": "", "date": "Feb 2025", "status": "sold-out" },
+      { "city": "Leicester", "venue": "", "date": "Feb 2025", "status": "sold-out" },
+      { "city": "Stoke on Trent", "venue": "", "date": "Feb 2025", "status": "sold-out" },
+      { "city": "Cardiff", "venue": "", "date": "Feb 2025", "status": "sold-out" }
     ]
   }
 ]

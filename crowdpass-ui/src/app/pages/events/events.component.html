@@ -1,48 +1,68 @@
 <section class="page-hero">
-  <div class="glow" style="background:#8a6a1a; width:520px; height:520px; top:-220px; left:-100px;"></div>
   <div class="container">
     <span class="kicker" appReveal>What's on</span>
-    <h1 class="h-display" appReveal [revealDelay]="60">
-      Discover events <span class="text-grad">near you</span>
-    </h1>
+    <h1 class="h-display" appReveal [revealDelay]="60">Find your <span class="hl">next show</span></h1>
     <p class="lead" appReveal [revealDelay]="120">
-      Browse what's on, pick an event and tap through to grab your tickets - seated or standing.
+      Every CrowdPass event, every date. Pick a city, tap "Get tickets" and you're in.
     </p>
+
+    <div class="finder" appReveal [revealDelay]="160">
+      <label class="finder__search">
+        <app-icon name="search" [size]="18" />
+        <input type="search" placeholder="Search artist, show, city or venue"
+          [value]="query()" (input)="query.set($any($event.target).value)" aria-label="Search events" />
+      </label>
+      <label class="finder__city">
+        <span class="sr-only">City</span>
+        <select [value]="city()" (change)="setCity($any($event.target).value)" aria-label="Filter by city">
+          <option value="">All cities</option>
+          @for (c of cities(); track c) { <option [value]="c" [selected]="c === city()">{{ c }}</option> }
+        </select>
+        <app-icon name="chevron" [size]="16" />
+      </label>
+    </div>
   </div>
 </section>
 
-<section class="section events-sec">
+<section class="events-sec">
   <div class="container">
-    <!-- Lifecycle toggle: all / upcoming / dates TBC / past -->
-    <div class="timing" appReveal role="tablist">
+    <div class="tabs" role="tablist" appReveal>
       @for (t of tabs; track t.id) {
-        <button class="tab" role="tab" [class.active]="view() === t.id"
+        <button class="chip" role="tab" [class.active]="view() === t.id"
           [attr.aria-selected]="view() === t.id" (click)="setView(t.id)">
-          {{ t.label }}
-          <span class="tab__count">{{ countFor(t.id) }}</span>
+          {{ t.label }} <span class="count">{{ countFor(t.id) }}</span>
         </button>
       }
-    </div>
-
-    <!-- Category filter, scoped to the active phase -->
-    <div class="filters" appReveal>
-      @for (c of categories(); track c) {
-        <button class="chip" [class.active]="filter() === c" (click)="setFilter(c)">{{ c }}</button>
+      @if (city()) {
+        <button class="chip chip--city" (click)="setCity('')">{{ city() }} <app-icon name="close" [size]="14" /></button>
       }
     </div>
 
     @if (visible().length) {
-      <app-events-grid [events]="visible()" />
-    } @else {
-      <p class="empty">{{ emptyMessage() }}</p>
-    }
-
-    <div class="events-cta card" appReveal>
-      <div>
-        <h2 class="h-section">Running your own event?</h2>
-        <p class="lead">Get your event listed here and selling on its own CrowdPass site.</p>
+      <div class="list">
+        @for (e of visible(); track e.id) {
+          <app-event-listing [event]="e" appReveal />
+        }
       </div>
-      <a routerLink="/sell" class="btn">Sell your event <app-icon name="arrow" [size]="18" /></a>
+    } @else {
+      <div class="empty" appReveal>
+        <h3>Nothing matches just yet</h3>
+        <p>New shows are announced all the time - try another city or clear your filters.</p>
+        <button class="btn btn--ghost" (click)="clear()">Clear filters</button>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="org" appReveal>
+      <div>
+        <span class="kicker">For organisers</span>
+        <h2 class="h-section">Want your show listed here?</h2>
+        <p class="lead">Sell tickets on your own CrowdPass site - seated or standing, any size.</p>
+      </div>
+      <a routerLink="/sell" class="btn">Sell tickets <app-icon name="arrow" [size]="17" /></a>
     </div>
   </div>
 </section>

@@ -19,6 +19,8 @@ export interface EventShow {
   /** External ticketing page for this date/city. Omit when tickets aren't live. */
   url?: string;
   status: EventStatus;
+  /** Set at runtime: this date has already happened. */
+  ended?: boolean;
 }
 
 export interface EventItem {
@@ -32,6 +34,15 @@ export interface EventItem {
   image?: string;
   /** Optional short blurb. */
   description?: string;
+  /** Promoter / organiser shown as "Presented by …". */
+  presenter?: string;
+  /** Lowest ticket price, e.g. "£12" - shown as "From £12". */
+  priceFrom?: string;
+  /**
+   * Set false for general events (galas, private functions...) that should be
+   * listed but never take the home page hero / featured block / top banner.
+   */
+  spotlight?: boolean;
   /**
    * upcoming = on sale / coming soon with confirmed dates.
    * tba      = announced, dates not yet confirmed (register interest).
@@ -60,12 +71,74 @@ export type ShowAction = 'tickets' | 'register' | 'ended' | 'sold-out' | 'soon';
 
 /** What a single show row should offer, given its event's phase + status. */
 export function showAction(event: EventItem, show: EventShow): ShowAction {
-  if (event.phase === 'past') return 'ended';
+  if (event.phase === 'past' || show.ended) return 'ended';
   if (show.status === 'sold-out') return 'sold-out';
   if (!show.url) return 'soon';
   if (event.phase === 'tba') return 'register';
   if (show.status === 'coming-soon') return 'soon';
   return 'tickets';
+}
+
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+
+/** Parses "Fri 4 Dec 2026" style dates; null for "Date to be announced" etc. */
+export function parseShowDate(date: string): Date | null {
+  const m = /(\d{1,2})\s+([A-Za-z]{3})[a-z]*\s+(\d{4})/.exec(date ?? '');
+  if (!m) return null;
+  const month = MONTHS.indexOf(m[2].toLowerCase());
+  if (month < 0) return null;
+  return new Date(+m[3], month, +m[1]);
+}
+
+/**
+ * Applies the calendar to raw events.json data: shows whose date has passed
+ * are flagged `ended`, and an event whose dated shows have all passed (with no
+ * undated ones left) becomes `past` automatically.
+ */
+export function normaliseEvents(raw: EventItem[], today = new Date()): EventItem[] {
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  return raw.map((e) => {
+    const shows = e.shows.map((s) => {
+      const d = parseShowDate(s.date);
+      return d && d < start ? { ...s, ended: true } : { ...s };
+    });
+    const allDone = shows.length > 0 && shows.every((s) => s.ended);
+    const phase: EventPhase = allDone ? 'past' : e.phase;
+    return { ...e, shows, phase, live: phase === 'past' ? false : e.live };
+  }).sort((a, b) => nextDate(a) - nextDate(b));
+}
+
+/** Timestamp of an event's next (or, if finished, last) dated show; undated sort last. */
+function nextDate(e: EventItem): number {
+  const pool = e.phase === 'past' ? [...e.shows].reverse() : e.shows.filter((s) => !s.ended);
+  const d = pool.map((s) => parseShowDate(s.date)).find((x): x is Date => !!x);
+  if (!d) return Number.MAX_SAFE_INTEGER;
+  // finished events: most recent first
+  return e.phase === 'past' ? 4e15 - d.getTime() : d.getTime();
+}
+
+/** Shows still to come (or undated), in data order. */
+export function upcomingShows(e: EventItem): EventShow[] {
+  return e.shows.filter((s) => !s.ended);
+}
+
+/** Distinct, real city names (drops "TBC"/blank). */
+export function eventCities(e: EventItem, onlyUpcoming = false): string[] {
+  const shows = onlyUpcoming && e.phase !== 'past' ? upcomingShows(e) : e.shows;
+  return [...new Set(shows.map((s) => s.city).filter((c) => !!c && c !== 'TBC'))];
+}
+
+/** Short "4 Dec – 20 Dec 2026" style range for an event's remaining dates. */
+export function dateRange(e: EventItem): string {
+  const shows = e.phase === 'past' ? e.shows : upcomingShows(e);
+  const dates = shows.map((s) => parseShowDate(s.date)).filter((d): d is Date => !!d);
+  if (!dates.length) return shows[0]?.date ?? 'Dates to be announced';
+  const fmt = (d: Date, y: boolean) =>
+    d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', ...(y ? { year: 'numeric' } : {}) });
+  const first = dates[0];
+  const last = dates[dates.length - 1];
+  if (dates.length === 1 || first.getTime() === last.getTime()) return fmt(first, true);
+  return `${fmt(first, false)} – ${fmt(last, true)}`;
 }
 
 const STATUS_LABELS: Record<EventStatus, string> = {

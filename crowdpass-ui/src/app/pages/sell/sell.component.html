@@ -1,132 +1,65 @@
 <!-- ============================ HERO ============================ -->
 <section class="hero">
-  <div class="glow hero__glow-1" style="background:#8a6a1a"></div>
-  <div class="glow hero__glow-2" style="background:#3d2f08"></div>
-
   <div class="container hero__inner">
-    <div class="hero__copy">
+    <div appReveal>
       <span class="kicker">For organisers</span>
-      <h1 class="h-display">
-        Sell tickets.<br />
-        Fill rooms.<br />
-        <span class="text-grad">Own the night.</span>
-      </h1>
+      <h1 class="h-display">Sell out your show, <span class="hl">minus the stress.</span></h1>
       <p class="lead">
-        CrowdPass is the modern ticketing platform for every kind of event - from
-        general-admission club nights to live music concerts, branded
-        subdomains and complete white-label portals.
+        CrowdPass gives you a branded ticket site, seated or standing, with instant QR tickets,
+        a check-in app and live sales reports. Simple for you, easy for your crowd.
       </p>
-      <div class="hero__actions">
-        <a routerLink="/contact" class="btn">Start selling <app-icon name="arrow" [size]="18" /></a>
+      <div class="actions">
+        <a routerLink="/contact" class="btn">Get started <app-icon name="arrow" [size]="17" /></a>
         <a routerLink="/events" class="btn btn--ghost">See live events</a>
       </div>
-
-      <ul class="hero__points">
-        <li><app-icon name="check" [size]="18" /> Easy to set up</li>
-        <li><app-icon name="check" [size]="18" /> Secure payments</li>
-        <li><app-icon name="check" [size]="18" /> Any event, any size</li>
+      <ul class="ticks">
+        <li><app-icon name="check" [size]="16" /> No setup fees</li>
+        <li><app-icon name="check" [size]="16" /> No long contracts</li>
+        <li><app-icon name="check" [size]="16" /> Based in the UK</li>
       </ul>
     </div>
 
-    <!-- Animated SVG scene -->
-    <div class="hero__art" aria-hidden="true">
-      <svg viewBox="0 0 460 460" class="hero__svg">
-        <defs>
-          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#e6c35c" />
-            <stop offset="1" stop-color="#6b5410" />
-          </linearGradient>
-          <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#c9a24a" />
-            <stop offset="1" stop-color="#e8c04a" />
-          </linearGradient>
-          <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#ec4899" />
-            <stop offset="1" stop-color="#f97316" />
-          </linearGradient>
-        </defs>
-
-        <!-- rotating dashed orbit -->
-        <circle class="orbit" cx="230" cy="230" r="180" fill="none"
-          stroke="rgba(255,255,255,.12)" stroke-width="1.5" stroke-dasharray="6 10" />
-
-        <!-- main ticket -->
-        <g class="ticket ticket--main">
-          <rect x="120" y="170" width="220" height="120" rx="18" fill="url(#g1)" />
-          <line x1="270" y1="178" x2="270" y2="282" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-dasharray="6 6" />
-          <circle cx="270" cy="170" r="9" fill="#0a0a0b" />
-          <circle cx="270" cy="290" r="9" fill="#0a0a0b" />
-          <rect x="140" y="196" width="100" height="10" rx="5" fill="rgba(255,255,255,.85)" />
-          <rect x="140" y="216" width="70" height="8" rx="4" fill="rgba(255,255,255,.55)" />
-          <rect x="140" y="244" width="50" height="22" rx="6" fill="rgba(255,255,255,.9)" />
-          <!-- mini QR -->
-          <g transform="translate(286,196)">
-            <rect width="40" height="40" rx="6" fill="rgba(255,255,255,.92)" />
-            <rect x="6" y="6" width="10" height="10" fill="#0a0a0b" />
-            <rect x="24" y="6" width="10" height="10" fill="#0a0a0b" />
-            <rect x="6" y="24" width="10" height="10" fill="#0a0a0b" />
-            <rect x="24" y="24" width="5" height="5" fill="#0a0a0b" />
-            <rect x="29" y="29" width="5" height="5" fill="#0a0a0b" />
-          </g>
-        </g>
-
-        <!-- floating mini tickets -->
-        <g class="ticket ticket--a">
-          <rect x="60" y="90" width="86" height="50" rx="10" fill="url(#g2)" />
-          <rect x="72" y="104" width="44" height="7" rx="3.5" fill="rgba(255,255,255,.85)" />
-          <rect x="72" y="118" width="30" height="6" rx="3" fill="rgba(255,255,255,.5)" />
-        </g>
-        <g class="ticket ticket--b">
-          <rect x="320" y="320" width="92" height="54" rx="10" fill="url(#g3)" />
-          <rect x="332" y="335" width="48" height="7" rx="3.5" fill="rgba(255,255,255,.9)" />
-          <rect x="332" y="350" width="32" height="6" rx="3" fill="rgba(255,255,255,.55)" />
-        </g>
-
-        <!-- seat dots grid -->
-        <g class="seats">
-          <g fill="#c9a24a">
-            <circle cx="70" cy="320" r="5" /><circle cx="88" cy="320" r="5" />
-            <circle cx="106" cy="320" r="5" /><circle cx="70" cy="338" r="5" />
-            <circle cx="88" cy="338" r="5" />
-          </g>
-          <circle cx="106" cy="338" r="5" fill="rgba(255,255,255,.25)" />
-        </g>
-
-        <!-- pulsing check-in ping -->
-        <g transform="translate(360,120)">
-          <circle class="ping" r="16" fill="none" stroke="#34d399" stroke-width="2" />
-          <circle r="9" fill="#34d399" />
-          <path d="M-4 0l3 3 5-6" stroke="#0a0a0b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <!-- marquee strip -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      @for (item of marquee.concat(marquee); track $index) {
-        <span>{{ item }}</span><span class="marquee__dot">✦</span>
-      }
+    <div class="art" aria-hidden="true" appReveal [revealDelay]="120">
+      <span class="art__blob"></span>
+      <div class="art__card art__card--page">
+        <span class="art__bar"><i></i><i></i><i></i><em>yourbrand.crowdpass.co.uk</em></span>
+        <span class="art__hero"></span>
+        <span class="art__line art__line--lg"></span>
+        <span class="art__line"></span>
+        <span class="art__btn">Get tickets</span>
+      </div>
+      <div class="art__card art__card--ticket">
+        <svg viewBox="0 0 40 40" width="58" height="58">
+          <rect width="40" height="40" rx="6" fill="#fff" />
+          <rect x="5" y="5" width="11" height="11" fill="#2a1b3d" />
+          <rect x="24" y="5" width="11" height="11" fill="#2a1b3d" />
+          <rect x="5" y="24" width="11" height="11" fill="#2a1b3d" />
+          <rect x="24" y="24" width="5" height="5" fill="#2a1b3d" />
+          <rect x="30" y="30" width="5" height="5" fill="#2a1b3d" />
+        </svg>
+        <span><b>Your ticket</b><small>Row C · Seat 12</small></span>
+      </div>
+      <div class="art__card art__card--sale">
+        <span class="art__ping"></span>
+        <span><b>+4 tickets sold</b><small>just now</small></span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============================ FEATURES ============================ -->
-<section class="section" id="features">
+<!-- ============================ WHO IT'S FOR ============================ -->
+<section class="section band--white">
   <div class="container">
-    <div class="sec-head" appReveal>
-      <span class="kicker">Why CrowdPass</span>
-      <h2 class="h-section">One platform, <span class="text-grad">end to end</span></h2>
-      <p class="lead">From the first ticket sold to the final guest scanned in - CrowdPass handles it all.</p>
+    <div class="head" appReveal>
+      <span class="kicker">Who it's for</span>
+      <h2 class="h-section">Built for every kind of event creator</h2>
     </div>
-
-    <div class="feat-grid">
-      @for (f of features; track f.title) {
-        <article class="feat card" appReveal [revealDelay]="$index * 80">
-          <span class="feat__icon"><app-icon [name]="f.icon" [size]="26" /></span>
-          <h3>{{ f.title }}</h3>
-          <p>{{ f.body }}</p>
+    <div class="aud">
+      @for (a of audiences; track a.title; let i = $index) {
+        <article class="aud__card" appReveal [revealDelay]="i * 60">
+          <span class="aud__icon" [class]="'aud__icon tone--' + a.tone"><app-icon [name]="a.icon" [size]="24" /></span>
+          <h3>{{ a.title }}</h3>
+          <p>{{ a.body }}</p>
         </article>
       }
     </div>
@@ -134,71 +67,106 @@
 </section>
 
 <!-- ============================ HOW IT WORKS ============================ -->
-<section class="section steps-sec">
+<section class="section" id="how">
   <div class="container">
-    <div class="sec-head" appReveal>
+    <div class="head head--center" appReveal>
       <span class="kicker">How it works</span>
-      <h2 class="h-section">Live in three steps</h2>
+      <h2 class="h-section">From first ticket to final scan</h2>
     </div>
-    <div class="steps">
-      @for (s of steps; track s.n) {
-        <div class="step" appReveal [revealDelay]="$index * 120">
-          <span class="step__n">{{ s.n }}</span>
+
+    @for (s of steps; track s.n; let odd = $odd) {
+      <div class="step" [class.step--flip]="odd" appReveal>
+        <div class="step__art" [class]="'step__art tone--' + s.tone">
+          <span class="step__num">{{ s.n }}</span>
+        </div>
+        <div class="step__copy">
           <h3>{{ s.title }}</h3>
           <p>{{ s.body }}</p>
+          <ul>
+            @for (p of s.points; track p) { <li><app-icon name="check" [size]="16" /> {{ p }}</li> }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<!-- ============================ FEATURES ============================ -->
+<section class="section band--ink" id="features">
+  <div class="container">
+    <div class="head" appReveal>
+      <span class="kicker kicker--light">Everything included</span>
+      <h2 class="h-section">One platform, end to end</h2>
+    </div>
+    <div class="feat">
+      @for (f of features; track f.title; let i = $index) {
+        <div class="feat__item" appReveal [revealDelay]="i * 60">
+          <span class="feat__icon"><app-icon [name]="f.icon" [size]="22" /></span>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.body }}</p>
         </div>
       }
     </div>
   </div>
 </section>
 
-<!-- ============================ PRODUCT TIERS (no pricing) ============================ -->
+<!-- ============================ SOLUTIONS ============================ -->
 <section class="section" id="solutions">
   <div class="container">
-    <div class="sec-head" appReveal>
+    <div class="head head--center" appReveal>
       <span class="kicker">Solutions</span>
-      <h2 class="h-section">Pick the way you <span class="text-grad">go live</span></h2>
-      <p class="lead">Whether you run a single night or hundreds of events, there's a CrowdPass that fits.</p>
+      <h2 class="h-section">Pick the way you go live</h2>
+      <p class="lead">From a single night to hundreds of events - there's a CrowdPass that fits.</p>
     </div>
 
-    <div class="tier-grid">
-      @for (t of tiers; track t.id) {
-        <article class="tier card" [class.tier--hot]="t.highlight" appReveal [revealDelay]="$index * 90">
+    <div class="tiers">
+      @for (t of tiers; track t.id; let i = $index) {
+        <article class="tier" [class.tier--hot]="t.highlight" appReveal [revealDelay]="i * 80">
           @if (t.highlight) { <span class="tier__badge">Most popular</span> }
-          <h3 class="tier__name">{{ t.name }}</h3>
-          <p class="tier__tagline">{{ t.tagline }}</p>
-          @if (t.example) {
-            <code class="tier__example">{{ t.example }}</code>
-          }
-
-          <div class="tier__for">
-            @for (s of t.suitableFor; track s) { <span>{{ s }}</span> }
-          </div>
-
-          <ul class="tier__features">
-            @for (feat of t.features; track feat) {
-              <li><app-icon name="check" [size]="16" /> {{ feat }}</li>
-            }
+          <h3>{{ t.name }}</h3>
+          <p class="tier__tag">{{ t.tagline }}</p>
+          @if (t.example) { <code class="tier__ex">{{ t.example }}</code> }
+          <ul>
+            @for (f of t.features; track f) { <li><app-icon name="check" [size]="15" /> {{ f }}</li> }
           </ul>
-
+          <p class="tier__for">Great for: {{ t.suitableFor.join(', ') }}</p>
           <a routerLink="/contact" class="btn" [class.btn--ghost]="!t.highlight">Talk to us</a>
         </article>
       }
     </div>
-
-    <p class="tier-note" appReveal>
-      <app-icon name="spark" [size]="16" />
-      Tailored quote on request - every event is different, so we'll build a plan around yours.
-    </p>
+    <p class="note" appReveal>Every event is different - tell us about yours and we'll put together a tailored quote.</p>
   </div>
 </section>
 
-<!-- ============================ STATS ============================ -->
-<section class="section stats-sec">
-  <div class="container stats" appReveal>
-    <div class="stat"><span class="stat__num text-grad">24/7</span><span class="stat__label">Online ticket sales</span></div>
-    <div class="stat"><span class="stat__num text-grad">QR</span><span class="stat__label">Verified check-in</span></div>
-    <div class="stat"><span class="stat__num text-grad">100%</span><span class="stat__label">Secure payments</span></div>
-    <div class="stat"><span class="stat__num text-grad">Live</span><span class="stat__label">Sales &amp; attendance</span></div>
+<!-- ============================ FAQ ============================ -->
+<section class="section band--white">
+  <div class="container faq-wrap">
+    <div appReveal>
+      <span class="kicker">FAQs</span>
+      <h2 class="h-section">Questions? We've got answers.</h2>
+      <p class="lead">Can't see yours? <a routerLink="/contact" class="link-arrow">Ask us directly</a></p>
+    </div>
+    <div class="faq" appReveal [revealDelay]="80">
+      @for (f of faqs; track f.q; let first = $first) {
+        <details [open]="first">
+          <summary>{{ f.q }} <app-icon name="chevron" [size]="18" /></summary>
+          <p>{{ f.a }}</p>
+        </details>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ============================ CTA ============================ -->
+<section class="section cta-sec">
+  <div class="container">
+    <div class="cta" appReveal>
+      <h2 class="h-section">Ready to sell your first ticket?</h2>
+      <p class="lead">Tell us about your event and we'll get you live - usually within one working day.</p>
+      <div class="actions actions--center">
+        <a routerLink="/contact" class="btn">Get started <app-icon name="arrow" [size]="17" /></a>
+        <a href="mailto:info@crowdpass.co.uk" class="btn btn--ghost">info&#64;crowdpass.co.uk</a>
+      </div>
+    </div>
   </div>
 </section>

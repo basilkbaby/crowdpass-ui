@@ -1,60 +1,88 @@
-<!-- ============================ STATEMENT HERO ============================ -->
+<!-- ============================ HERO ============================ -->
 <section class="hero">
-  <div class="container">
-    <div class="hero__grid" appReveal>
-      <h1 class="hero__title">
-        Find your<br />next <em>night out</em>
-      </h1>
-      <div class="hero__aside">
-        <p class="hero__copy">
-          Concerts, live shows and cultural nights across the UK &amp; Ireland.
-          Pick your seats and book in seconds.
-        </p>
-        <div class="hero__actions">
-          <a routerLink="/events" class="btn">Browse events</a>
-          <a routerLink="/sell" class="quiet-link">Sell your event <app-icon name="arrow" [size]="15" /></a>
-        </div>
+  <div class="container hero__inner">
+    <div class="hero__copy" appReveal>
+      <span class="kicker">Live across the UK &amp; Ireland</span>
+      <h1 class="hero__title">Big nights out, <span class="hl">booked in seconds.</span></h1>
+      <p class="lead">
+        Concerts, stage shows and cultural nights from the artists you love.
+        Find a date near you, grab your tickets and we'll see you at the door.
+      </p>
+      <div class="hero__actions">
+        <a routerLink="/events" class="btn">Browse events <app-icon name="arrow" [size]="17" /></a>
+        @if (featured(); as f) {
+          <a routerLink="/" fragment="on-sale" class="btn btn--ghost">See {{ liveDates() || 'upcoming' }} dates</a>
+        }
+      </div>
+      <ul class="hero__trust">
+        <li><app-icon name="shield" [size]="17" /> Secure checkout</li>
+        <li><app-icon name="qr" [size]="17" /> Instant QR tickets</li>
+        <li><app-icon name="seat" [size]="17" /> Seated &amp; standing</li>
+      </ul>
+    </div>
+
+    @if (heroCards().length) {
+      <div class="hero__art" appReveal [revealDelay]="120">
+        <span class="hero__blob" aria-hidden="true"></span>
+        <span class="hero__spark hero__spark--a" aria-hidden="true"></span>
+        <span class="hero__spark hero__spark--b" aria-hidden="true"></span>
+        @for (c of heroCards(); track c.e.id) {
+          <a class="hcard" [class]="'hcard hcard--' + c.slot" [class.hcard--wide]="c.wide"
+            routerLink="/events" [queryParams]="c.e.live ? null : { view: 'soon' }" [attr.aria-label]="c.e.title">
+            <app-poster class="hcard__img" [natural]="true" [src]="c.e.image" [alt]="c.e.title"
+              [fallback]="c.e.accent" [eager]="true" (ratio)="setRatio(c.e.id, $event)" />
+            <span class="hcard__tag">
+              <span class="hcard__dot" [class.hcard__dot--soon]="!c.e.live"></span>
+              {{ c.e.live ? 'On sale' : 'Coming soon' }} · {{ shortWhen(c.e) }}
+            </span>
+          </a>
+        }
+      </div>
+    }
+  </div>
+
+  @if (cities().length) {
+    <div class="container cities" appReveal>
+      <span class="cities__label">Find a show near you</span>
+      <div class="cities__list">
+        @for (c of cities(); track c) {
+          <a class="chip" routerLink="/events" [queryParams]="{ city: c }">{{ c }}</a>
+        }
       </div>
     </div>
-  </div>
+  }
 </section>
 
 <!-- ============================ ON SALE NOW ============================ -->
 @if (featured(); as f) {
-  <section class="featured">
+  <section class="section band--white" id="on-sale">
     <div class="container">
-      <div class="rule-head" appReveal>
-        <span class="label label--live"><span class="live-dot"></span> On sale now</span>
-        <span class="label label--dim">01</span>
+      <div class="sec-head" appReveal>
+        <div>
+          <span class="kicker">On sale now</span>
+          <h2 class="h-section">Grab your seats before they go</h2>
+        </div>
+        <a routerLink="/events" class="link-arrow">All events <app-icon name="arrow" [size]="16" /></a>
       </div>
 
-      <a routerLink="/events" class="banner" appReveal aria-label="Browse events">
-        <div class="banner__media" [style.background]="f.accent">
-          @if (f.image) { <img [src]="f.image" [alt]="f.title" loading="eager" /> }
-        </div>
-        <div class="banner__info">
-          <span class="label label--gold">{{ f.category }}</span>
-          <h2 class="banner__title">{{ f.title }}</h2>
-          <p class="banner__meta">{{ metaLine(f) }} · {{ citiesLabel(f) }}</p>
-          <span class="banner__cta btn">Book now <app-icon name="arrow" [size]="16" /></span>
-        </div>
-      </a>
+      <app-event-listing [event]="f" appReveal />
 
-      <!-- the other live events, as large spotlight cards -->
-      @if (spotlight().length) {
-        <div class="spots">
-          @for (e of spotlight(); track e.id; let i = $index) {
-            <a routerLink="/events" class="spot" appReveal [revealDelay]="i * 90" [attr.aria-label]="e.title">
-              <div class="spot__media" [style.background]="e.accent">
-                @if (e.image) { <img [src]="e.image" [alt]="e.title" loading="lazy" /> }
-                <span class="spot__index label label--dim">{{ '0' + (i + 2) }}</span>
-              </div>
-              <div class="spot__info">
-                <span class="label label--gold">{{ e.category }}</span>
-                <h3 class="spot__title">{{ e.title }}</h3>
-                <p class="spot__meta">{{ metaLine(e) }} · {{ citiesLabel(e) }}</p>
-                <span class="spot__cta quiet-link">Book now <app-icon name="arrow" [size]="15" /></span>
-              </div>
+      @if (moreOnSale().length) {
+        <div class="cards">
+          @for (e of moreOnSale(); track e.id; let i = $index) {
+            <a routerLink="/events" class="ecard" appReveal [revealDelay]="i * 80">
+              <span class="ecard__media">
+                <app-poster class="ecard__img" [src]="e.image" [alt]="e.title" [fallback]="e.accent" />
+                <span class="pill pill--live ecard__badge">On sale</span>
+              </span>
+              <span class="ecard__body">
+                <span class="ecard__cat">{{ e.category }}</span>
+                <strong class="ecard__title">{{ e.title }}</strong>
+                <span class="ecard__meta"><app-icon name="calendar" [size]="15" /> {{ dateRange(e) }}</span>
+                <span class="ecard__meta"><app-icon name="pin" [size]="15" /> {{ citiesLine(e) }}</span>
+                @if (e.priceFrom) { <span class="ecard__meta"><app-icon name="ticket" [size]="15" /> From {{ e.priceFrom }}</span> }
+                <span class="link-arrow ecard__cta">See dates <app-icon name="arrow" [size]="15" /></span>
+              </span>
             </a>
           }
         </div>
@@ -65,51 +93,123 @@
 
 <!-- ============================ COMING SOON ============================ -->
 @if (comingSoon().length) {
-  <section class="listing">
+  <section class="section">
     <div class="container">
-      <div class="rule-head" appReveal>
-        <span class="label">Coming soon</span>
-        <a routerLink="/events" class="quiet-link">All events <app-icon name="arrow" [size]="15" /></a>
+      <div class="sec-head" appReveal>
+        <div>
+          <span class="kicker">Coming soon</span>
+          <h2 class="h-section">Announced &amp; on the way</h2>
+        </div>
+        <a routerLink="/events" [queryParams]="{ view: 'soon' }" class="link-arrow">View all <app-icon name="arrow" [size]="16" /></a>
       </div>
 
-      @for (e of comingSoon(); track e.id; let i = $index) {
-        <a routerLink="/events" class="row" appReveal [revealDelay]="i * 60" [attr.aria-label]="e.title">
-          <span class="row__index">{{ (i + 1 < 10 ? '0' : '') + (i + 1) }}</span>
-          <span class="row__thumb" [style.background]="e.accent">
-            @if (e.image) { <img [src]="e.image" [alt]="e.title" loading="lazy" /> }
-          </span>
-          <span class="row__main">
-            <span class="row__title">{{ e.title }}</span>
-            <span class="row__cat">{{ e.category }}</span>
-          </span>
-          <span class="row__meta">
-            <span class="row__date">{{ metaLine(e) }}</span>
-            <span class="row__cities">{{ citiesLabel(e) }}</span>
-          </span>
-          <app-icon class="row__arrow" name="arrow" [size]="18" />
-        </a>
-      }
+      <div class="cards">
+        @for (e of comingSoon(); track e.id; let i = $index) {
+          <a routerLink="/events" [queryParams]="{ view: 'soon' }" class="ecard" appReveal [revealDelay]="i * 80">
+            <span class="ecard__media">
+              <app-poster class="ecard__img" [src]="e.image" [alt]="e.title" [fallback]="e.accent" />
+              <span class="pill pill--soon ecard__badge">Coming soon</span>
+            </span>
+            <span class="ecard__body">
+              <span class="ecard__cat">{{ e.category }}</span>
+              <strong class="ecard__title">{{ e.title }}</strong>
+              <span class="ecard__meta"><app-icon name="calendar" [size]="15" /> {{ dateRange(e) }}</span>
+              <span class="ecard__meta"><app-icon name="pin" [size]="15" /> {{ citiesLine(e) }}</span>
+              <span class="link-arrow ecard__cta">Find out more <app-icon name="arrow" [size]="15" /></span>
+            </span>
+          </a>
+        }
+      </div>
     </div>
   </section>
 }
 
-<!-- ============================ QUIET PERKS STRIP ============================ -->
-<section class="strip">
-  <div class="container strip__inner" appReveal>
-    @for (p of perks; track p.text) {
-      <span class="strip__item"><app-icon [name]="p.icon" [size]="16" /> {{ p.text }}</span>
-    }
+<!-- ============================ WHY BOOK ============================ -->
+<section class="section band--paper2">
+  <div class="container">
+    <div class="sec-head sec-head--center" appReveal>
+      <span class="kicker">Booking with CrowdPass</span>
+      <h2 class="h-section">Tickets without the faff</h2>
+    </div>
+    <div class="perks">
+      @for (p of perks; track p.title; let i = $index) {
+        <div class="perk" [class]="'perk perk--' + p.tone" appReveal [revealDelay]="i * 90">
+          <span class="perk__icon"><app-icon [name]="p.icon" [size]="26" /></span>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.body }}</p>
+        </div>
+      }
+    </div>
   </div>
 </section>
 
-<!-- ============================ ORGANISER LINE ============================ -->
-<section class="organiser">
-  <div class="container organiser__inner" appReveal>
-    <div>
-      <span class="label label--gold">For organisers</span>
-      <h2 class="organiser__title">Running your own event?</h2>
-      <p class="organiser__copy">List it on CrowdPass and sell tickets on your own branded site - seated or standing, any size.</p>
+<!-- ============================ RECENTLY ON STAGE ============================ -->
+@if (past().length) {
+  <section class="section">
+    <div class="container">
+      <div class="sec-head" appReveal>
+        <div>
+          <span class="kicker">Recently on stage</span>
+          <h2 class="h-section">Shows our crowds loved</h2>
+        </div>
+        <a routerLink="/events" [queryParams]="{ view: 'past' }" class="link-arrow">Past events <app-icon name="arrow" [size]="16" /></a>
+      </div>
+      <div class="past">
+        @for (e of past(); track e.id; let i = $index) {
+          <div class="past__item" appReveal [revealDelay]="i * 70">
+            <app-poster class="past__media" [src]="e.image" [alt]="e.title" [fallback]="e.accent" />
+            <strong>{{ e.title }}</strong>
+            <small>{{ dateRange(e) }} · {{ e.shows.length }} {{ e.shows.length === 1 ? 'show' : 'shows' }}</small>
+          </div>
+        }
+      </div>
     </div>
-    <a routerLink="/sell" class="btn">Sell events <app-icon name="arrow" [size]="16" /></a>
+  </section>
+}
+
+<!-- ============================ FOR ORGANISERS (secondary) ============================ -->
+<section class="section band--mint organiser">
+  <div class="container organiser__inner">
+    <div class="organiser__copy" appReveal>
+      <span class="kicker kicker--dark">For organisers</span>
+      <h2 class="h-section">Putting on a show? Sell tickets with CrowdPass.</h2>
+      <p class="lead">
+        Get your own branded ticket site, seated or standing, with instant QR tickets,
+        a check-in app and live sales reports. We'll get you set up.
+      </p>
+      <ul class="organiser__list">
+        <li><app-icon name="check" [size]="18" /> Your event on your own CrowdPass site</li>
+        <li><app-icon name="check" [size]="18" /> Interactive seating plans</li>
+        <li><app-icon name="check" [size]="18" /> Scan guests in with QR check-in</li>
+      </ul>
+      <div class="hero__actions">
+        <a routerLink="/sell" class="btn">Start selling <app-icon name="arrow" [size]="17" /></a>
+        <a routerLink="/contact" class="btn btn--ghost">Talk to us</a>
+      </div>
+    </div>
+
+    <!-- simple illustrated dashboard -->
+    <div class="dash" aria-hidden="true" appReveal [revealDelay]="120">
+      <div class="dash__card dash__card--main">
+        <span class="dash__label">Tickets sold</span>
+        <span class="dash__num">1,284</span>
+        <svg viewBox="0 0 220 70" class="dash__chart">
+          <path d="M0 60 L30 52 L60 55 L90 38 L120 42 L150 24 L180 28 L220 8" fill="none" stroke="#2a1b3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M0 60 L30 52 L60 55 L90 38 L120 42 L150 24 L180 28 L220 8 L220 70 L0 70z" fill="#e3d7f7" opacity=".7" />
+        </svg>
+      </div>
+      <div class="dash__card dash__card--seats">
+        <span class="dash__label">Seating plan</span>
+        <div class="seats">
+          @for (s of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]; track s) {
+            <i [class.on]="s % 3 !== 0" [class.hot]="s === 7 || s === 8"></i>
+          }
+        </div>
+      </div>
+      <div class="dash__card dash__card--scan">
+        <app-icon name="check" [size]="20" />
+        <span><b>Checked in</b><small>Row C, Seat 12</small></span>
+      </div>
+    </div>
   </div>
 </section>
