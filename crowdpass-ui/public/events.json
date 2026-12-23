@@ -57,24 +57,25 @@
   },
   {
     "id": "vidhu-prathap-2027",
-    "title": "Vidhu Prathap - Soulful Melodies UK Tour 2027",
+    "title": "It's Vidhu Prathap ft. Sivaangi - UK Tour 2027",
     "category": "Music Concert",
     "seating": false,
-    "accent": "linear-gradient(135deg, #00101a, #00264a)",
-    "image": "https://eventmanagementimages.blob.core.windows.net/v4-entertainment/vidhu-prathap/VPUK.jpg.jpeg",
+    "accent": "linear-gradient(135deg, #00101a 0%, #00264a 60%, #00101a 100%)",
+    "image": "https://eventmanagementimages.blob.core.windows.net/v4-entertainment/vidhu-prathap/vd-mainimage.png",
     "description": "Award-winning Malayalam playback singer Vidhu Prathap brings his chart-topping film songs and soulful compositions to the UK stage. An intimate and powerful live experience not to be missed.",
     "presenter": "V4 Entertainments",
     "phase": "upcoming",
+    "live": true,
     "shows": [
-      { "city": "Leicester", "venue": "Maher Centre", "date": "Fri 12 Feb 2027", "status": "coming-soon" },
-      { "city": "Bournemouth", "venue": "Life Centre", "date": "Sat 13 Feb 2027", "status": "coming-soon" },
+      { "city": "Leicester", "venue": "Maher Centre", "date": "Fri 12 Feb 2027", "url": "https://booking.v4entertainments.co.uk/events/3ff4a699-c834-4926-8e57-e14d79bea207", "status": "on-sale" },
+      { "city": "Bournemouth", "venue": "Life Centre", "date": "Sat 13 Feb 2027", "url": "https://booking.v4entertainments.co.uk/events/a6779233-075a-4224-b773-c8739737d096", "status": "on-sale" },
       { "city": "TBC", "venue": "Venue to be announced", "date": "Sun 14 Feb 2027", "status": "coming-soon" },
-      { "city": "London", "venue": "Alban Arena, St Albans", "date": "Fri 19 Feb 2027", "status": "coming-soon" },
-      { "city": "Maidstone", "venue": "Maidstone Leisure Centre", "date": "Sat 20 Feb 2027", "status": "coming-soon" },
-      { "city": "Cardiff", "venue": "Memo Arts Centre", "date": "Sun 21 Feb 2027", "status": "coming-soon" },
-      { "city": "Leeds", "venue": "North Church Arena", "date": "Fri 26 Feb 2027", "status": "coming-soon" },
-      { "city": "Manchester", "venue": "Edge Arena, Wigan", "date": "Sat 27 Feb 2027", "status": "coming-soon" },
-      { "city": "Stoke-on-Trent", "venue": "Kings Hall", "date": "Sun 28 Feb 2027", "status": "coming-soon" }
+      { "city": "London", "venue": "Alban Arena, St Albans", "date": "Fri 19 Feb 2027", "url": "https://booking.v4entertainments.co.uk/events/15811f07-017f-4c2f-99cb-a0da4d7f7397", "status": "on-sale" },
+      { "city": "Maidstone", "venue": "Maidstone Leisure Centre", "date": "Sat 20 Feb 2027", "url": "https://booking.v4entertainments.co.uk/events/594e415c-f975-4910-b6d0-3da58e5bcdd8", "status": "on-sale" },
+      { "city": "Cardiff", "venue": "Memo Arts Centre", "date": "Sun 21 Feb 2027", "url": "https://booking.v4entertainments.co.uk/events/5c3b59a5-a9b9-4d0b-8c43-dce378ad3bda", "status": "on-sale" },
+      { "city": "Leeds", "venue": "North Church Arena", "date": "Fri 26 Feb 2027", "url": "https://booking.v4entertainments.co.uk/events/94d21205-d2b8-4283-8906-be6daa40b111", "status": "on-sale" },
+      { "city": "Manchester", "venue": "Edge Arena, Wigan", "date": "Sat 27 Feb 2027", "url": "https://booking.v4entertainments.co.uk/events/47fe0b3c-db1a-4e12-bb8b-4282c7600a01", "status": "on-sale" },
+      { "city": "Stoke-on-Trent", "venue": "Kings Hall", "date": "Sun 28 Feb 2027", "url": "https://booking.v4entertainments.co.uk/events/45da594a-b107-49b7-9d2c-3ce5130a267d", "status": "on-sale" }
     ]
   },
   {
