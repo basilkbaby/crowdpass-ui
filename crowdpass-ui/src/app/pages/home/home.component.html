@@ -65,7 +65,11 @@
         <a routerLink="/events" class="link-arrow">All events <app-icon name="arrow" [size]="16" /></a>
       </div>
 
-      <app-event-listing [event]="f" appReveal />
+      <div class="listings">
+        @for (e of listings(); track e.id) {
+          <app-event-listing [event]="e" appReveal />
+        }
+      </div>
 
       @if (moreOnSale().length) {
         <div class="cards">

@@ -41,13 +41,18 @@ export class HomeComponent {
     () => this.spotlight().find((e) => e.live) ?? this.spotlight()[0] ?? null
   );
 
-  /** Remaining on-sale events. */
-  moreOnSale = computed(() =>
-    this.onSale()
-      .filter((e) => e.id !== this.featured()?.id)
-      // headline shows first, general events after (stable within each group)
-      .sort((a, b) => Number(a.spotlight === false) - Number(b.spotlight === false))
-  );
+  /** Full listings (with per-date ticket rows): the lead event + every other on-sale headline show. */
+  listings = computed(() => {
+    const lead = this.featured();
+    if (!lead) return [];
+    return [lead, ...this.onSale().filter((e) => e.id !== lead.id && e.spotlight !== false)];
+  });
+
+  /** Remaining on-sale events (general events) as compact cards. */
+  moreOnSale = computed(() => {
+    const shown = new Set(this.listings().map((e) => e.id));
+    return this.onSale().filter((e) => !shown.has(e.id));
+  });
 
   /** Announced, not yet on sale. */
   comingSoon = computed(() =>
